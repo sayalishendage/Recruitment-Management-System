@@ -1,7 +1,7 @@
-# Task 1 – Design Candidate Workflow
+# Task 1 - Design Candidate Workflow
 
 ## Project
-Recruitment Management System – Simulated Internship Project
+Recruitment Management System - Simulated Internship Project
 
 ## Purpose
 Design a candidate application workflow and define permissions for candidates, recruiters, and viewers.
