@@ -34,9 +34,10 @@ Recruitment-Management-System/
 |   |-- assumptions.md
 |   |-- candidate-workflow.md
 |   |-- workflow-diagram.md
+|   |-- validation-test-cases.md
 |
 |-- evidence/
-|   |-- 11 test screenshots (T01-T08)
+|   |-- 11 screenshots for 8 test cases (T01-T08)
 |
 |-- input/
 |   |-- practice-data.csv
@@ -120,9 +121,9 @@ The original input dataset remains unchanged.
 
 ## 9. Documentation and Test Evidence
 
-Detailed workflow rules, assumptions, and diagrams are available in the documentation folder.
+Detailed workflow rules, assumptions, diagrams, and validation test cases are available in the documentation folder.
 
-There are 11 screenshots covering test cases T01-T08 in the evidence folder.
+The evidence folder contains 11 screenshots covering 8 test cases (T01-T08). T01, T05, and T06 have two screenshots each.
 
 ## 10. Project Limitations
 
