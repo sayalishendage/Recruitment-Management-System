@@ -1,0 +1,44 @@
+{
+    "project":  "Recruitment Management System",
+    "dataset":  "practice-data.csv",
+    "expected_records":  24,
+    "fields":  {
+                   "application_id":  {
+                                          "type":  "string",
+                                          "required":  true,
+                                          "unique":  true
+                                      },
+                   "role":  {
+                                "type":  "string",
+                                "required":  true,
+                                "allowed_values":  [
+                                                       "owner",
+                                                       "agent",
+                                                       "requester"
+                                                   ]
+                            },
+                   "status":  {
+                                  "type":  "string",
+                                  "required":  true,
+                                  "allowed_values":  [
+                                                         "pending",
+                                                         "open",
+                                                         "closed"
+                                                     ]
+                              },
+                   "submitted_date":  {
+                                          "type":  "string",
+                                          "required":  true,
+                                          "format":  "Placeholder text in the current dataset",
+                                          "note":  "Values such as Submitted Date 1 are placeholders, not actual ISO dates. Original values will be preserved."
+                                      },
+                   "reviewer_role":  {
+                                         "type":  "string",
+                                         "required":  true,
+                                         "allowed_values":  [
+                                                                "recruiter",
+                                                                "viewer"
+                                                            ]
+                                     }
+               }
+}
