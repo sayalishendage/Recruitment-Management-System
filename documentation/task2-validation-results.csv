@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal API operations,GET returns records; POST creates application; PATCH updates status,GET returned 24 original records; POST returned HTTP 201; PATCH changed status to open,PASS,"T01_GET_Applications.png; T01_POST_Create_Application.png; T01_PATCH_Update_Status.png"
+T02,Empty input,API returns HTTP 400 for missing required fields,API returned required field errors for all five fields,PASS,T02_Empty_Input.png
+T03,Constraint violation,API rejects unsupported application status,API returned error: Status must be pending open or closed,PASS,T03_Invalid_Status.png

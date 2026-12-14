@@ -140,3 +140,55 @@ The following features are outside the scope of this task:
 ## 11. Conclusion
 
 This project demonstrates basic recruitment workflow design, Python CSV processing, input validation, error handling, documentation, and test evidence preparation.
+
+
+
+
+
+## Task 2 – Recruitment Management API
+
+### Overview
+Built a REST API using Django and Django REST Framework to manage fictional recruitment application records.
+
+### Features
+- Retrieve all applications using GET.
+- Create a new application using POST.
+- Update application status using PATCH.
+- Validate required fields.
+- Reject unsupported application statuses.
+- Import records from the original practice CSV.
+- Export database records into a working CSV file.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/applications/` | List all applications |
+| POST | `/api/applications/` | Create an application |
+| PATCH | `/api/applications/<application_id>/status/` | Update application status |
+
+### Technologies
+- Python
+- Django
+- Django REST Framework
+- SQLite
+- CSV
+
+### Task 2 Files
+- API source code: `api/`
+- Original input: `input/practice-data.csv`
+- API output: `output/api-working-data.csv`
+- Validation results: `documentation/task2-validation-results.csv`
+- Assumptions and limitations: `documentation/task2-assumptions.md`
+- API screenshots: `evidence/task2-api/`
+
+### Validation Evidence
+The API was tested for:
+1. Normal GET, POST and PATCH operations.
+2. Empty input.
+3. Invalid application status.
+
+All three validation tests passed.
+
+### Limitations
+This project uses fictional practice data and SQLite for local demonstration. Authentication and production deployment are not configured.
