@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #263247;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #68758a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h3 {
+            color: #68758a;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            padding: 11px 14px;
+            border: 1px solid #dce1e9;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        select {
+            background: white;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            white-space: nowrap;
+        }
+
+        th {
+            color: #68758a;
+            background: #f8f9fc;
+        }
+
+        tr.application-row {
+            cursor: pointer;
+        }
+
+        tr.application-row:hover {
+            background: #f1f5ff;
+        }
+
+        .status {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-transform: capitalize;
+        }
+
+        .pending {
+            background: #fff3d6;
+            color: #966300;
+        }
+
+        .open {
+            background: #e0edff;
+            color: #2459a6;
+        }
+
+        .closed {
+            background: #e4f5e9;
+            color: #26723d;
+        }
+
+        .review-detail {
+            background: #f8f9fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .review-detail p {
+            margin: 12px 0;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .review-detail strong {
+            display: inline-block;
+            min-width: 115px;
+        }
+
+        button {
+            background: #3157c8;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2444a5;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
+        .empty {
+            padding: 20px;
+            color: #68758a;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <h1>Recruiter Dashboard</h1>
+        <p>Manage applications and review candidate records.</p>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Open</h3>
+            <p id="openCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Closed</h3>
+            <p id="closedCount">0</p>
+        </div>
+    </section>
+
+    <section class="filters">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by application ID..."
+        >
+
+        <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+        </select>
+
+        <select id="roleFilter">
+            <option value="all">All Reviewer Roles</option>
+            <option value="recruiter">Recruiter</option>
+            <option value="viewer">Viewer</option>
+        </select>
+    </section>
+
+    <section class="content">
+
+        <div class="panel">
+            <h2>Applications</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Reviewer</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationTable">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Loading applications...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Recruiter Review</h2>
+
+            <div id="reviewPanel" class="review-detail">
+                <p>Select an application from the table to review its details.</p>
+            </div>
+
+            <label for="newStatus"><strong>Update Status</strong></label>
+
+            <select id="newStatus" disabled>
+                <option value="pending">Pending</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+            </select>
+
+            <button id="updateButton" disabled>
+                Update Status
+            </button>
+
+            <p id="message"></p>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    const API_URL = "/api/applications/";
+
+    let applications = [];
+    let selectedApplication = null;
+
+    const table = document.getElementById("applicationTable");
+    const statusFilter = document.getElementById("statusFilter");
+    const roleFilter = document.getElementById("roleFilter");
+    const searchInput = document.getElementById("searchInput");
+    const newStatus = document.getElementById("newStatus");
+    const updateButton = document.getElementById("updateButton");
+    const message = document.getElementById("message");
+
+    async function loadApplications() {
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Unable to load applications.");
+            }
+
+            applications = await response.json();
+
+            updateDashboard();
+            displayApplications();
+
+        } catch (error) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty">
+                        ${"Unable to load data. Please check the Django server."}
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    function updateDashboard() {
+        document.getElementById("totalCount").textContent =
+            applications.length;
+
+        document.getElementById("pendingCount").textContent =
+            applications.filter(a => a.status === "pending").length;
+
+        document.getElementById("openCount").textContent =
+            applications.filter(a => a.status === "open").length;
+
+        document.getElementById("closedCount").textContent =
+            applications.filter(a => a.status === "closed").length;
+    }
+
+    function displayApplications() {
+        const status = statusFilter.value;
+        const role = roleFilter.value;
+        const search = searchInput.value.toLowerCase();
+
+        const filtered = applications.filter(app => {
+            return (
+                (status === "all" || app.status === status) &&
+                (role === "all" || app.reviewer_role === role) &&
+                app.application_id.toLowerCase().includes(search)
+            );
+        });
+
+        table.innerHTML = "";
+
+        if (filtered.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty">
+                        No applications found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        filtered.forEach(app => {
+            const row = document.createElement("tr");
+            row.className = "application-row";
+
+            const values = [
+                app.application_id,
+                app.role,
+                app.status,
+                app.reviewer_role
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 2) {
+                    const badge = document.createElement("span");
+                    badge.className = `status ${app.status}`;
+                    badge.textContent = app.status;
+                    cell.appendChild(badge);
+                } else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            row.addEventListener("click", () => selectApplication(app));
+            table.appendChild(row);
+        });
+    }
+
+    function selectApplication(app) {
+        selectedApplication = app;
+
+        const panel = document.getElementById("reviewPanel");
+        panel.innerHTML = "";
+
+        const fields = [
+            ["Application ID", app.application_id],
+            ["Role", app.role],
+            ["Status", app.status],
+            ["Submitted Date", app.submitted_date],
+            ["Reviewer Role", app.reviewer_role]
+        ];
+
+        fields.forEach(([label, value]) => {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value));
+            panel.appendChild(p);
+        });
+
+        newStatus.value = app.status;
+        newStatus.disabled = false;
+        updateButton.disabled = false;
+        message.textContent = "";
+    }
+
+    async function updateApplicationStatus() {
+        if (!selectedApplication) return;
+
+        const status = newStatus.value;
+        const applicationId = encodeURIComponent(
+            selectedApplication.application_id
+        );
+
+        try {
+            updateButton.disabled = true;
+            message.textContent = "Updating...";
+
+            const response = await fetch(
+                `${API_URL}${applicationId}/status/`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ status: status })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || JSON.stringify(result)
+                );
+            }
+
+            message.textContent = "Application status updated successfully.";
+
+            await loadApplications();
+
+            const updated = applications.find(
+                app => app.application_id === selectedApplication.application_id
+            );
+
+            if (updated) {
+                selectApplication(updated);
+            }
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+        } finally {
+            updateButton.disabled = !selectedApplication;
+        }
+    }
+
+    statusFilter.addEventListener("change", displayApplications);
+    roleFilter.addEventListener("change", displayApplications);
+    searchInput.addEventListener("input", displayApplications);
+    updateButton.addEventListener("click", updateApplicationStatus);
+
+    loadApplications();
+</script>
+
+</body>
+</html>

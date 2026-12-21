@@ -192,3 +192,45 @@ All three validation tests passed.
 
 ### Limitations
 This project uses fictional practice data and SQLite for local demonstration. Authentication and production deployment are not configured.
+
+
+
+@'
+
+## Task 3 – Recruiter Dashboard
+
+### Overview
+Developed a recruiter dashboard using Django templates, HTML, CSS and JavaScript to view and manage application records.
+
+### Features
+- Display total applications and status counts.
+- Filter applications by status.
+- Filter applications by reviewer role.
+- Search by application ID.
+- View application details in the Recruiter Review panel.
+- Update application status using the existing REST API.
+
+### Technologies
+- Python
+- Django
+- Django REST Framework
+- HTML, CSS and JavaScript
+- SQLite
+
+### Dashboard URL
+http://127.0.0.1:8000/api/
+
+### Task 3 Files
+- Dashboard template: `api/applications/templates/applications/dashboard.html`
+- Dashboard view: `api/applications/views.py`
+- URL configuration: `api/applications/urls.py`
+- Validation results: `documentation/task3-validation-results.csv`
+- Assumptions: `documentation/task3-assumptions.md`
+- Screenshots: `evidence/task3-dashboard/`
+
+### Validation Evidence
+Tested dashboard loading, status filters, reviewer role filters, application search, recruiter review and status updates.
+
+### Limitations
+The dashboard uses synthetic practice data and SQLite for local demonstration. Authentication and production deployment are not configured.
+'@ | Add-Content README.md -Encoding UTF8

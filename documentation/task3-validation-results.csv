@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal dashboard loading,Display all 27 applications,Dashboard displayed 27 applications with counts 11 pending 11 open 5 closed,PASS,T01_Dashboard.png
+T02,Status filter,Show only applications with selected status,Pending Open and Closed filters displayed matching applications,PASS,T02_Status_Filters.png
+T03,Recruiter review and status update,Display selected application details and update status,APPLICATION-0001 changed from pending to open successfully,PASS,T03_Recruiter_Review.png; T04_Status_Update.png

@@ -2,10 +2,16 @@ from django.urls import path
 
 from .views import (
     ApplicationListCreateView,
-    ApplicationStatusUpdateView
+    ApplicationStatusUpdateView,
+    recruiter_dashboard
 )
 
 urlpatterns = [
+    path(
+        '',
+        recruiter_dashboard,
+        name='recruiter-dashboard'
+    ),
     path(
         'applications/',
         ApplicationListCreateView.as_view(),
