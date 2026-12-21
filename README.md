@@ -195,7 +195,7 @@ This project uses fictional practice data and SQLite for local demonstration. Au
 
 
 
-@'
+
 
 ## Task 3 – Recruiter Dashboard
 
